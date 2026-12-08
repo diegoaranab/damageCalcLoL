@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generatedAt": "2026-11-18T20:29:49.978Z",
-    "patch": "16.23.1",
+    "generatedAt": "2026-12-08T23:33:35.821Z",
+    "patch": "16.24.1",
     "source": "League Wiki ability data parsed by Meraki lolstaticdata; Riot Data Dragon for current patch/roster",
     "parserVersion": 5,
     "mercurysTreadsTenacity": 0.3,
@@ -17,9 +17,9 @@
     "champions": 173,
     "wikiChampions": 173,
     "fallbackChampions": 0,
-    "parsedEffects": 460,
+    "parsedEffects": 456,
     "knownDurationEffects": 360,
-    "timedCoveragePercent": 78.3,
+    "timedCoveragePercent": 78.9,
     "failures": []
   },
   "champions": {
@@ -923,7 +923,7 @@
         {
           "slot": "Q6",
           "name": "Sentry",
-          "description": "Active: Aphelios deploys a lunar sentry at the target location that arms after 0.35 seconds, lasting for up to 20 seconds, during which it is inactive and untargetable. The sentry activates if an enemy is within range of it, reducing its duration to 4 seconds and becoming targetable. Sentries have 6 health and take ( 4 / 3) damage per basic attack and 4 damage per hit by abilities. Turret attacks destroy sentries instantly.",
+          "description": "Active: Aphelios deploys a lunar sentry at the target location that arms after 0.35 seconds, lasting for up to 20 seconds, during which it is inactive and untargetable. The sentry activates if an enemy is within range of it, reducing its duration to 4 seconds and becoming targetable. Sentries have 6 health and take 3 damage per hit from basic attacks and abilities. Turret attacks destroy sentries instantly.",
           "affects": "Enemies",
           "source": "league-wiki-meraki",
           "effects": []
@@ -3566,7 +3566,7 @@
         {
           "slot": "E",
           "name": "Judgment",
-          "description": "Active: Garen rapidly spins his sword around himself 7 (+ 1 per 25% bonus attack speed) times over 3 seconds, becoming unable to declare basic attacks but gaining ghosting and dealing physical damage to nearby enemies periodically. Judgment can be recast after 1 second while active, and does so automatically after it ends.",
+          "description": "Active: Garen rapidly spins his sword around himself 7 (+ 1 per 25% bonus attack speed) times over 3 seconds while ghosted and unable to declare basic attacks. Each spin deals physical damage to nearby enemies. Judgment can be recast after 1 second into the duration.",
           "affects": "Self, Enemies",
           "source": "league-wiki-meraki",
           "effects": []
@@ -6009,7 +6009,7 @@
         {
           "slot": "W",
           "name": "Wolf's Frenzy",
-          "description": "Passive: Lamb generates 1 stack of Hunter's Vigor for every 27 units she travels by any means and 5 stacks on-attack, up to a maximum of 100 stacks. At maximum stacks, her next basic attack heals her for 0% : 100% (based on Kindred's missing health) of 47 : 81 (based on level). The heal is not triggered if Kindred is at full health.",
+          "description": "Passive: Lamb generates 1 stack of Hunter's Vigor for every 27 units she travels by any means and 5 stacks on-attack, up to 100. At maximum stacks, her next basic attack heals her for 0% : 100% (based on Kindred's missing health) of 47 : 81 (based on level). Kindred gains maximum stacks of Hunter's Vigor upon respawning or after recalling. The heal is not triggered if Kindred is at full health.",
           "affects": "Enemies",
           "source": "league-wiki-meraki",
           "effects": []
@@ -8235,14 +8235,14 @@
               "type": "root",
               "hard": true,
               "tenacityAffected": true,
-              "durationSeconds": 1.5,
-              "durationMinSeconds": 0.7,
+              "durationSeconds": 1.7,
+              "durationMinSeconds": 0.9,
               "durationValues": [
-                0.7,
                 0.9,
                 1.1,
                 1.3,
-                1.5
+                1.5,
+                1.7
               ],
               "durationSource": "league-wiki:Root Duration",
               "persistent": false,
@@ -8287,8 +8287,8 @@
         }
       ],
       "summary": {
-        "reducibleHardSeconds": 2.25,
-        "reducibleHardSecondsWithMercs": 1.57,
+        "reducibleHardSeconds": 2.45,
+        "reducibleHardSecondsWithMercs": 1.72,
         "unreducibleHardSeconds": 0.6,
         "reducibleSoftSeconds": 0,
         "reducibleSoftSecondsWithMercs": 0,
@@ -8296,7 +8296,7 @@
         "knownDurationEffects": 3,
         "unknownDurationEffects": 0,
         "totalEffects": 3,
-        "hardSecondsSavedByMercs": 0.68,
+        "hardSecondsSavedByMercs": 0.73,
         "softSecondsSavedByMercs": 0
       }
     },
@@ -9384,7 +9384,7 @@
         {
           "slot": "E",
           "name": "Vault",
-          "description": "Active: Quinn dashes to the target enemy, marking them with Harrier, dealing physical damage, knocking them back a very short distance over 0.5 seconds, and slowing them by 50% decaying over 1.5 seconds. She then leaps back 525 units away from them.",
+          "description": "Active: Quinn dashes to the target enemy, marking them with Harrier, dealing physical damage, knocking them back a very short distance over 0.5 seconds, and slowing them by 50% decaying over 1.5 seconds. She then leaps back 525 units away from them. The leap back can pass over terrain only if no terrain was passed with the initial dash.",
           "affects": "Enemies",
           "source": "league-wiki-meraki",
           "effects": [
@@ -9792,28 +9792,6 @@
               "durationSource": "description",
               "persistent": false,
               "sourceText": "Active: Rell thrusts her lance in the target direction, lunging forward 100 units and destroying the damage-mitigating shields of all enemies hit (excluding the shields of monsters) before dealing them magic damage and stunning them for 0.65 seconds."
-            },
-            {
-              "type": "silence",
-              "hard": false,
-              "tenacityAffected": true,
-              "durationSeconds": null,
-              "durationMinSeconds": null,
-              "durationValues": null,
-              "durationSource": null,
-              "persistent": false,
-              "sourceText": "Rell will not lunge forward after the cast time if she was immobilized, grounded, or silenced during it."
-            },
-            {
-              "type": "ground",
-              "hard": false,
-              "tenacityAffected": true,
-              "durationSeconds": null,
-              "durationMinSeconds": null,
-              "durationValues": null,
-              "durationSource": null,
-              "persistent": false,
-              "sourceText": "Rell will not lunge forward after the cast time if she was immobilized, grounded, or silenced during it."
             }
           ]
         },
@@ -9912,8 +9890,8 @@
         "reducibleSoftSecondsWithMercs": 0,
         "unreducibleSoftSeconds": 0,
         "knownDurationEffects": 3,
-        "unknownDurationEffects": 3,
-        "totalEffects": 6,
+        "unknownDurationEffects": 1,
+        "totalEffects": 4,
         "hardSecondsSavedByMercs": 0.15,
         "softSecondsSavedByMercs": 0
       }
@@ -10962,7 +10940,7 @@
         {
           "slot": "P",
           "name": "Backstab",
-          "description": "Innate: Shaco's basic attacks are empowered to deal 20 : 31.18 (based on level) (+ 20% bonus AD) bonus physical damage when hitting an enemy from behind. This damage is affected by critical strike modifiers.",
+          "description": "Innate: Shaco's basic attacks are empowered to deal 20 : 36.76 (based on level) (+ 20% bonus AD) bonus physical damage when hitting an enemy from behind. This damage is affected by critical strike modifiers.",
           "affects": "Enemies",
           "source": "league-wiki-meraki",
           "effects": []
@@ -11539,17 +11517,6 @@
               "durationSource": "description",
               "persistent": false,
               "sourceText": "If Skarner's attached target collides with terrain, the charge ends, detaching them from him, dealing physical damage, stunning them for 1.1 seconds, and reducing Ixtal's Impact's cooldown by 35%."
-            },
-            {
-              "type": "ground",
-              "hard": false,
-              "tenacityAffected": true,
-              "durationSeconds": null,
-              "durationMinSeconds": null,
-              "durationValues": null,
-              "durationSource": null,
-              "persistent": false,
-              "sourceText": "Ixtal's Impact ends immediately if Skarner becomes immobilized or grounded, or is affected by any form of cast-inhibiting crowd control, during the charge."
             }
           ]
         },
@@ -11584,8 +11551,8 @@
         "reducibleSoftSecondsWithMercs": 0.7,
         "unreducibleSoftSeconds": 0,
         "knownDurationEffects": 3,
-        "unknownDurationEffects": 2,
-        "totalEffects": 5,
+        "unknownDurationEffects": 1,
+        "totalEffects": 4,
         "hardSecondsSavedByMercs": 0.33,
         "softSecondsSavedByMercs": 0.3
       }
@@ -12307,17 +12274,6 @@
               "durationSource": null,
               "persistent": false,
               "sourceText": "Active: Taliyah summons a torrent of spiraling rocks that cascades in the target direction, knocking aside champions hit and erecting a wall of terrain in its wake."
-            },
-            {
-              "type": "silence",
-              "hard": false,
-              "tenacityAffected": true,
-              "durationSeconds": null,
-              "durationMinSeconds": null,
-              "durationValues": null,
-              "durationSource": null,
-              "persistent": false,
-              "sourceText": "After 0.75 seconds, she may input a movement command to jump off the wall to the target location, and automatically does so upon being immobilized or silenced or reaching maximum range.Once the wall has fully formed, Taliyah can recast to destroy the wall instantly."
             }
           ]
         }
@@ -12330,8 +12286,8 @@
         "reducibleSoftSecondsWithMercs": 1.05,
         "unreducibleSoftSeconds": 0,
         "knownDurationEffects": 3,
-        "unknownDurationEffects": 2,
-        "totalEffects": 5,
+        "unknownDurationEffects": 1,
+        "totalEffects": 4,
         "hardSecondsSavedByMercs": 1.13,
         "softSecondsSavedByMercs": 0.45
       }
